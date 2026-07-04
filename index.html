@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Vrushali | The Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,750;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Lora:ital,wght@0,400;1,400&display=swap');
+        
+        .vintage-display { font-family: 'Playfair Display', Georgia, serif; }
+        .vintage-body { font-family: 'Lora', serif; }
+        .typewriter-sub { font-family: 'Courier Prime', monospace; }
+        
+        .vintage-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes pulseGlow {
+            0% { shadow: 0 0 0 0 rgba(194, 120, 50, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 20px 6px rgba(194, 120, 50, 0.15); transform: scale(1.03); }
+            100% { shadow: 0 0 0 0 rgba(194, 120, 50, 0.2); transform: scale(1); }
+        }
+        .live-pulse {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        video::-webkit-media-controls { display: none !important; }
+        video::-webkit-media-controls-enclosure { display: none !important; }
+    </style>
+</head>
+<!-- Soothing Mandir Theme: Sandalwood Ivory & Soft Terracotta -->
+<body class="relative bg-[#faf7f2] text-[#3d332d] min-h-screen flex flex-col items-center justify-center p-6 tracking-wide overflow-x-hidden vintage-body">
+
+    <div class="vintage-grain"></div>
+
+    <div class="relative z-10 max-w-md w-full text-center space-y-10 my-8 px-2">
+        
+        <!-- 1. THE TITLE -->
+        <header class="space-y-1">
+            <p class="typewriter-sub text-xs uppercase tracking-[0.3em] text-[#b08c6d]">Act II. The Sanctuary</p>
+            <h1 class="text-5xl font-bold italic tracking-tight text-[#8a4f3b] mt-2 vintage-display">Our Visit to the Mandir</h1>
+        </header>
+
+        <!-- 2. THE CONTENT -->
+        <section class="text-xl leading-loose px-4 text-[#5c4d44] tracking-wide font-normal">
+            <p class="indent-6">
+                Standing beside you amidst the ringing bells and the calm fragrance of incense, everything felt profoundly right. It wasn't just about the peace of the temple—it was the quiet realization that being next to you feels like a blessing in itself. This video captures the beautiful, tranquil energy of that day we shared.
+            </p>
+        </section>
+
+        <!-- 3. SEAMLESS BLENDED VIDEO - CHANGED TO OBJECT-CONTAIN TO PREVENT ZOOM -->
+        <div class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden shadow-[0_15px_40px_rgba(138,79,59,0.05)] border border-[#ebdccb] bg-[#f2ebd9] cursor-pointer group transition-all duration-500 hover:shadow-[0_20px_50px_rgba(138,79,59,0.1)]" onclick="toggleMemoryVideo()">
+            <video 
+                id="memoryVideo"
+                class="w-full h-full object-contain brightness-[0.97] group-hover:brightness-100 transition-all duration-500" 
+                poster="cover2.jpeg"
+                loop 
+                muted
+                playsinline>
+                <source src="mandir.mp4" type="video/mp4">
+            </video>
+            
+            <!-- Glassmorphic Pulsing Play Icon tailored to the theme -->
+            <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-all duration-500 flex items-center justify-center">
+                <div class="live-pulse bg-[#faf7f2]/90 text-[#8a4f3b] pl-6 pr-5 py-5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.05)] backdrop-blur-md transform transition-transform duration-500 group-hover:scale-110 border border-white/50 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7">
+                        <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. THE ENDING LINE / QUOTE -->
+        <footer class="pt-8 border-t border-[#ebdccb]">
+            <p class="text-2xl italic font-normal text-[#8a4f3b] tracking-wide vintage-display">
+                “In that quiet moment, I prayed for a lifetime of this.”
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Fullscreen Video Handler Trigger -->
+    <script>
+        var video = document.getElementById("memoryVideo");
+
+        function toggleMemoryVideo() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                video.currentTime = 0; 
+                video.muted = false;
+                
+                if (video.requestFullscreen) {
+                    video.requestFullscreen({ navigationUI: "hide" });
+                } else if (video.webkitRequestFullscreen) {
+                    video.webkitRequestFullscreen();
+                }
+                video.play();
+            } else {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', exitHandler);
+        document.addEventListener('webkitfullscreenchange', exitHandler);
+        
+        function exitHandler() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                video.pause();
+                video.muted = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
